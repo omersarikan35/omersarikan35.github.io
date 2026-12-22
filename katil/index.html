@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takıma katıl · Japon Kale</title>
+<meta name="description" content="Japon Kale'de takımına katıl: uygulamayı indir, davet koduyla takımının maç bildirimlerini al.">
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --bg: #f3f6f4; --surface: #ffffff; --text: #10201a; --muted: #5f6f67;
+    --border: #dce5df; --accent: #0b6b3a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0f0d; --surface: #151b18; --text: #ecf3ee; --muted: #9baaa2;
+      --border: #2a3631; --accent: #3ccf86;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: var(--bg); color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: 24px 16px;
+  }
+  main {
+    width: 100%; max-width: 420px; text-align: center;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; padding: 28px 22px;
+  }
+  h1 { margin: 0 0 6px; font-size: 26px; }
+  p { margin: 0 0 18px; color: var(--muted); }
+  .code {
+    margin: 6px 0 8px; padding: 14px; border-radius: 12px; border: 1.5px dashed var(--accent);
+    font: 800 30px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 4px;
+  }
+  button.copy {
+    font: inherit; font-size: 14px; color: var(--accent); background: none; border: 0;
+    padding: 6px; cursor: pointer; margin-bottom: 14px;
+  }
+  a.btn {
+    display: block; margin: 10px 0; padding: 14px 16px; border-radius: 12px;
+    background: #0b6b3a; color: #fff; text-decoration: none; font-weight: 700;
+  }
+  a.btn.alt { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+  ol { text-align: left; color: var(--muted); padding-left: 20px; margin: 18px 0 0; font-size: 14px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Takımına katıl</h1>
+  <p>Japon Kale'yi indir, takımının maç programı, hatırlatma ve sonuç bildirimlerini al.</p>
+
+  <div id="codeBox" hidden>
+    <div class="code" id="code"></div>
+    <button class="copy" id="copy" type="button">Kodu kopyala</button>
+  </div>
+
+  <a class="btn" id="open" href="#" hidden>Uygulamada aç</a>
+  <a class="btn" id="ios" href="https://apps.apple.com/app/id6812906734">iPhone için App Store</a>
+  <a class="btn alt" id="android" href="https://play.google.com/store/apps/details?id=com.japonkale.app">Android için Google Play</a>
+
+  <ol>
+    <li>Uygulamayı indir ve giriş yap.</li>
+    <li>Bu bağlantıya tekrar dokun; ya da Profil → Takımlarım → "Davet koduyla katıl" kısmına kodu yaz.</li>
+    <li>Kadrodaki ismini seç, katıl.</li>
+  </ol>
+</main>
+<script>
+  (function () {
+    var raw = new URLSearchParams(location.search).get('kod') || '';
+    var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    var isAndroid = /Android/i.test(ua);
+
+    if (code.length === 8) {
+      document.getElementById('code').textContent = code.slice(0, 4) + '-' + code.slice(4);
+      document.getElementById('codeBox').hidden = false;
+      document.getElementById('copy').addEventListener('click', function () {
+        var btn = this;
+        var done = function () { btn.textContent = 'Kopyalandı'; };
+        if (navigator.clipboard) { navigator.clipboard.writeText(code).then(done, function () {}); }
+      });
+    }
+
+    // Android: uygulama yüklüyse açar, değilse Google Play'e gider.
+    if (isAndroid && code.length === 8) {
+      var open = document.getElementById('open');
+      open.href = 'intent://trique06.github.io/katil/?kod=' + code +
+        '#Intent;scheme=https;package=com.japonkale.app;end';
+      open.hidden = false;
+    }
+    // Telefonun mağazası önce gelsin, diğeri gizlensin.
+    if (isIOS) { document.getElementById('android').hidden = true; }
+    if (isAndroid) { document.getElementById('ios').hidden = true; }
+  })();
+</script>
+</body>
+</html>

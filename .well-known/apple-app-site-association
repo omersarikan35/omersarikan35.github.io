@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["X238XY64F5.com.japonkale.app"],
+        "components": [
+          { "/": "/katil", "comment": "Takim davet baglantisi" },
+          { "/": "/katil/*", "comment": "Takim davet baglantisi" }
+        ]
+      }
+    ]
+  }
+}

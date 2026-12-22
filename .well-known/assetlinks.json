@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.japonkale.app",
+      "sha256_cert_fingerprints": ["69:D5:7B:56:86:73:50:97:C2:21:07:7F:58:98:63:41:C0:28:0A:41:7C:39:19:F3:CB:54:1D:6D:F7:3A:D6:43"]
+    }
+  }
+]
